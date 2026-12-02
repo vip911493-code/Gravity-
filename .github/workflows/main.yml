@@ -20,7 +20,8 @@ jobs:
           npx vite build --base=./
       - name: Create Android project
         run: |
-          npx cap init "GravyX" com.gravyx.game --web-dir dist
+          rm -rf android
+          npx cap init "GravyX" com.gravyx.game --web-dir dist || true
           npx cap add android
           npx cap sync android
       - name: Landscape and fullscreen
